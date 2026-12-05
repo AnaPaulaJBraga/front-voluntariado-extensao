@@ -31,10 +31,25 @@
 }
 
 .home-page__title-wrap h1 {
+  --cor-uma: hsl(194, 91%, 34%); /*fonte de cor texto web.dev*/
+  --cor-duas: #273347;
   margin: 0;
   font-family: "Poppins", "Trebuchet MS", sans-serif;
   color: #273347;
   font-size: 1.9rem;
+  transition: all 0.4s ease-in-out;
+    &:hover{
+  font-size: 2.2rem;
+      color: transparent;
+    background: linear-gradient(
+      90deg, /*para dividir as cores verticalmente*/
+      var(--cor-uma),
+      var(--cor-duas),
+      var(--cor-uma)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
 }
 
 .home-page__title-wrap p {

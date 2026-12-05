@@ -24,10 +24,25 @@
 }
 
 .organizations-page__hero h1 {
+  --cor-uma: hsl(194, 91%, 34%); /*fonte de cor de texto web.dev*/
+  --cor-duas: #273347;
+  width: fit-content; /*a caixa de cor variada acaba no conteúdo do texto*/
   margin: 0;
   font-family: "Poppins", "Trebuchet MS", sans-serif;
   color: #273347;
   font-size: 2rem;
+  transition: all 0.4s ease-in-out;
+  &:hover{
+  font-size: 2.4rem;
+  color: transparent; /*para sumir o #273347 e ficar somente as --cor-uma e -duas*/
+    background: linear-gradient(
+      90deg,
+      var(--cor-uma),
+      var(--cor-duas)
+    );
+    -webkit-background-clip: text; /*fixar a caixa de cor gradiente somente no texto*/
+    background-clip: text;
+  }
 }
 
 .organizations-page__hero p {
@@ -189,9 +204,7 @@
   font-size: 1.15rem;
 }
 
-/* IA: Container das etiquetas de categoria no card.
-   Intuito: exibir várias áreas de atuação da mesma organização em linha, quebrando quando necessário.
-   Aplicação: usado pelo map de organization.categories no JSX. */
+/*exibir várias áreas de atuação da mesma organização em linha, quebrando quando necessário.*/
 .organization-card__categories {
   display: flex;
   flex-wrap: wrap;
@@ -199,8 +212,7 @@
   margin-top: 10px;
 }
 
-/* IA: Estilo visual de cada etiqueta (pill) de categoria.
-   Intuito: diferenciar categorias da localização (meta) com cor roxa suave, padrão da página. */
+/*diferenciar categorias da localização com cor roxa suave, padrão da página. */
 .organization-card__categories span {
   border-radius: 999px;
   background: #eef0ff;
@@ -232,9 +244,7 @@
   font-weight: 700;
 }
 
-/* IA: Botão/link "Ver organização".
-   Intuito: reutilizar o mesmo visual tanto em <button> quanto em <a> (link externo).
-   display: inline-block + text-decoration: none garantem aparência de botão no anchor. */
+/*reutilizar o mesmo visual tanto em <button> quanto em <a> (link externo)*/
 .organization-card__button {
   display: inline-block;
   margin-top: 16px;
@@ -261,9 +271,7 @@
   box-shadow: 0 8px 18px rgba(91, 70, 227, 0.24);
 }
 
-/* IA: Estado visual quando a organização não possui site público (COOREV, GAAR).
-   Intuito: indicar indisponibilidade sem parecer um botão clicável.
-   cursor: not-allowed e hover sem efeito evitam confusão com links ativos. */
+/*indicar indisponibilidade sem parecer um botão clicável.*/
 .organization-card__button--disabled {
   display: inline-block;
   border-color: #ccd3df;
@@ -281,8 +289,7 @@
   color: #7a8498;
 }
 
-/* IA: Bloco da seção de referências bibliográficas (ABNT).
-   Intuito: separar visualmente as fontes do documento do grid de organizações. */
+/*separar visualmente as fontes do documento do grid de organizações */
 .organizations-page__references {
   margin-top: 28px;
   border: 1px solid #e5e9f2;
@@ -298,8 +305,7 @@
   font-size: 1.25rem;
 }
 
-/* IA: Lista ordenada das referências.
-   Intuito: manter numeração ABNT legível com espaçamento entre itens. */
+/*manter numeração ABNT legível com espaçamento entre itens*/
 .organizations-page__references-list {
   margin: 16px 0 0;
   padding-left: 1.4rem;
@@ -307,13 +313,12 @@
   line-height: 1.7;
 }
 
-/* IA: Espaço entre referências consecutivas sem margin no primeiro item. */
+/*Espaço entre referências consecutivas sem margin no primeiro item.*/
 .organizations-page__references-list li + li {
   margin-top: 12px;
 }
 
-/* IA: Links dentro das referências.
-   Intuito: destacar URLs longas sem estourar o layout do card (word-break). */
+/*destacar URLs longas sem estourar o layout do card (word-break)*/
 .organizations-page__references-list a {
   color: #4d46d9;
   word-break: break-all;
