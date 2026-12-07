@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react"; 
+/* useEffect conta o cronometro para quando a tela toda ligar */
+/* useState guarda as informacoes que mudarem na tela, para rodar a animacao */
+/* useRef também guarda info de mudancas na tela, mas não acontece nenhuma ação  */
 import { api } from "../../services/api";
 import { getActiveContext, saveActiveContext, clearActiveContext } from "../../utils/activeContext";
 import Opportunities from "../Opportunities/Opportunities";
 import EntityDashboard from "./EntityDashboard";
 import "../../App.css";
+
 
 const Home = () => {
   const [entityMembership, setEntityMembership] = useState(null);
@@ -11,8 +15,23 @@ const Home = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [exibirSplash, setExibirSplash] = useState(true);
+  /* aqui estamos fazendo a verificacao de caso a pessoa ja passou pelo site mais de 2 vezes */
+  /* se passou, então a animacao nao acontece. para isso, usamos o useRef, não contando que visitou */
+  const jaContou = useRef(false); 
 
   useEffect(() => {
+    const visitasSalvas = Number(localStorage.getItem("visitas_inicio") || 0); /* || 0 signifca "esse todo valor aí, ou zero" */
+    /* se for a primeira vez de alguem visitando o site, o item visitas_inicio retorna NULl */
+    /* necessario o Number para trabalharmos com numragens de visitas */
+    if (visitasSalvas >= 1){
+      setExibirSplash(false);
+      /* se o numero de visita for maior ou igual que dois, não exibe o splash/animacao */
+      return; // nem avança para o temporizador mais abaixo
+    } 
+    if (!jaContou.current){ // se nao foi feita essa contagem..
+      jaContou.current = true;
+      localStorage.setItem("visitas_inicio", visitasSalvas + 1);
+    }
     const temporizador = setTimeout(() => {
       setExibirSplash(false);
       // muda o estado para false depois de 3000milisegundos
